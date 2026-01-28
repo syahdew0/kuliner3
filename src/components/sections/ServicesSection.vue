@@ -1,24 +1,49 @@
 <template>
-  <section class="section-container">
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-xs uppercase tracking-widest text-primary">
+  <section class="section-container py-20 bg-gradient-to-b from-light to-secondary/30">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span
+        class="inline-block px-5 py-2 rounded-full bg-accent/10 text-accent font-semibold text-sm uppercase tracking-wider mb-4">
         {{ sectionState.badge }}
       </span>
-      <h2 class="mt-4 text-3xl font-bold text-slate-900">{{ sectionState.title }}</h2>
-      <p class="mt-3 text-slate-600">{{ sectionState.subtitle }}</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6">
+        {{ sectionState.title }}
+      </h2>
+      <p class="text-lg text-coffee-medium">
+        {{ sectionState.subtitle }}
+      </p>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      <div
-        v-for="item in sectionState.items"
-        :key="item.title"
-        class="group p-6 rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-      >
-        <div class="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-          <i class="fa-solid" :class="item.icon"></i>
+    <!-- Services Grid -->
+    <div class="grid md:grid-cols-3 gap-8">
+      <div v-for="(service, index) in sectionState.items" :key="index" class="group">
+        <div
+          class="relative bg-light rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-accent">
+          <!-- Icon -->
+          <div class="mb-6 relative">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg shadow-primary/30">
+              <i :class="service.icon" class="fa-solid text-3xl text-light"></i>
+            </div>
+            <!-- Decoration Circle -->
+            <div
+              class="absolute -top-3 -right-3 w-16 h-16 bg-secondary rounded-full -z-10 group-hover:scale-125 transition-transform">
+            </div>
+          </div>
+
+          <!-- Content -->
+          <h3 class="text-2xl font-bold text-dark mb-4 group-hover:text-primary transition-colors">
+            {{ service.title }}
+          </h3>
+          <p class="text-coffee-medium leading-relaxed">
+            {{ service.content }}
+          </p>
+
+          <!-- Decorative Element -->
+          <div
+            class="absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl from-accent/10 to-transparent rounded-tl-full">
+          </div>
         </div>
-        <h3 class="mt-4 text-lg font-semibold text-slate-900">{{ item.title }}</h3>
-        <p class="mt-2 text-sm text-slate-600">{{ item.content }}</p>
       </div>
     </div>
   </section>
@@ -39,13 +64,25 @@ const props = defineProps({
 });
 
 const baseSection = {
-  badge: 'Keunggulan Kami',
-  title: 'Layanan lengkap untuk pecinta kopi',
-  subtitle: 'Dari biji terbaik, seduhan presisi, hingga ruang nyaman untuk produktif.',
+  badge: 'Layanan Kami',
+  title: 'Pengalaman Terbaik di Setiap Kunjungan',
+  subtitle: 'Kami menyediakan berbagai layanan untuk memenuhi kebutuhan kopi Anda.',
   items: [
-    { title: 'Roastery Lab', content: 'Roasting harian untuk menjaga kesegaran dan aroma.', icon: 'fa-fire' },
-    { title: 'Brew Bar', content: 'Metode seduh lengkap: V60, Aeropress, hingga cold brew.', icon: 'fa-mug-hot' },
-    { title: 'Community Space', content: 'Ruang meeting kecil, wifi cepat, dan suasana hangat.', icon: 'fa-people-group' },
+    {
+      title: 'Dine In',
+      content: 'Nikmati kopi favorit Anda di tempat dengan suasana yang nyaman dan menyenangkan.',
+      icon: 'fa-mug-hot',
+    },
+    {
+      title: 'Take Away',
+      content: 'Pesan dan bawa kopi Anda untuk dinikmati di mana saja dengan kemasan premium.',
+      icon: 'fa-bag-shopping',
+    },
+    {
+      title: 'Delivery',
+      content: 'Kami antar kopi kesukaan Anda ke tempat Anda dengan cepat dan aman.',
+      icon: 'fa-motorcycle',
+    },
   ],
 };
 
@@ -87,9 +124,9 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('service_badge14', source)[0] || {};
-  const mainObj = getItemByTag('service_main14', source)[0] || {};
-  const itemsArray = getItemByTag('service_item14', source) || [];
+  const badgeObj = getItemByTag('service_badge15', source)[0] || {};
+  const mainObj = getItemByTag('service_main15', source)[0] || {};
+  const itemsArray = getItemByTag('service_item15', source) || [];
 
   const items = itemsArray.map((item) => ({
     title: item.title || item.name || '',

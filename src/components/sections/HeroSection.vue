@@ -1,43 +1,106 @@
 <template>
-  <section class="relative overflow-hidden bg-slate-950 text-white">
-    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"></div>
-    <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-secondary/20 blur-3xl"></div>
-    <div class="section-container grid gap-10 lg:grid-cols-[1.1fr,0.9fr] items-center py-16">
-      <div class="space-y-6">
+  <section
+    class="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-dark via-coffee-dark to-primary">
+    <!-- Animated background elements -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 left-10 w-32 h-32 bg-accent rounded-full blur-3xl animate-float"></div>
+      <div class="absolute bottom-32 right-20 w-40 h-40 bg-secondary rounded-full blur-3xl animate-float"
+        style="animation-delay: 1s;"></div>
+      <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-light rounded-full blur-2xl animate-pulse-slow"></div>
+    </div>
+
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent"></div>
+
+    <div class="section-container relative z-10 grid gap-12 lg:grid-cols-2 items-center py-20">
+      <!-- Content -->
+      <div class="space-y-8 animate-slide-up">
         <span
-          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-xs uppercase tracking-widest">
+          class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-secondary/20 backdrop-blur-sm border border-secondary/30 text-secondary text-sm font-semibold uppercase tracking-wider">
+          <i class="fa-solid fa-mug-hot"></i>
           {{ sectionState.badge }}
         </span>
-        <h1 class="text-4xl sm:text-5xl font-bold leading-tight">
-          {{ sectionState.title }}
-          <span class="text-secondary">{{ sectionState.highlight }}</span>
-        </h1>
-        <p class="text-slate-200 text-lg max-w-xl">{{ sectionState.subtitle }}</p>
 
-        <div class="flex flex-wrap gap-3">
-          <a class="btn-primary" :href="sectionState.primaryButton.link">{{ sectionState.primaryButton.text }}</a>
-          <a class="btn-secondary" :href="sectionState.secondaryButton.link">{{ sectionState.secondaryButton.text }}</a>
+        <div>
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-light mb-4">
+            {{ sectionState.title }}
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary mt-2">
+              {{ sectionState.highlight }}
+            </span>
+          </h1>
+          <p class="text-lg md:text-xl text-secondary/90 max-w-2xl leading-relaxed">
+            {{ sectionState.subtitle }}
+          </p>
         </div>
 
-        <div class="flex flex-wrap gap-6">
-          <div v-for="attr in sectionState.attributes" :key="attr.label" class="rounded-2xl bg-white/5 px-4 py-3">
-            <div class="text-2xl font-bold">{{ attr.value }}</div>
-            <div class="text-slate-300 text-sm">{{ attr.label }}</div>
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4">
+          <a :href="sectionState.primaryButton.link"
+            class="px-8 py-4 rounded-full bg-gradient-to-r from-accent to-accent-600 text-light font-bold text-lg shadow-xl shadow-accent/30 hover:shadow-2xl hover:shadow-accent/50 hover:scale-105 transition-all duration-300">
+            {{ sectionState.primaryButton.text }}
+          </a>
+          <a :href="sectionState.secondaryButton.link"
+            class="px-8 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-lg hover:bg-secondary hover:text-dark transition-all duration-300">
+            {{ sectionState.secondaryButton.text }}
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-6 pt-6">
+          <div v-for="attr in sectionState.attributes" :key="attr.label" class="group">
+            <div
+              class="bg-light/10 backdrop-blur-md rounded-2xl px-6 py-4 border border-light/20 hover:border-accent/50 transition-all hover:scale-105">
+              <div class="text-4xl font-bold text-accent group-hover:text-secondary transition-colors">
+                {{ attr.value }}
+              </div>
+              <div class="text-secondary/80 text-sm mt-1">{{ attr.label }}</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="relative">
-        <div class="absolute -top-6 -left-6 bg-white/10 backdrop-blur px-4 py-2 rounded-xl text-xs">
+      <!-- Hero Image -->
+      <div class="relative animate-slide-in-right">
+        <!-- Top Badge -->
+        <div
+          class="absolute -top-4 -left-4 z-20 bg-accent text-light px-5 py-2 rounded-xl shadow-lg font-semibold text-sm backdrop-blur-sm animate-float">
+          <i class="fa-solid fa-star mr-2"></i>
           {{ sectionState.imageBadges[0] }}
         </div>
-        <img :src="sectionState.image" :alt="sectionState.imageTitle"
-          class="rounded-3xl shadow-2xl w-full object-cover" />
-        <div class="absolute -bottom-6 right-4 bg-white text-slate-900 px-4 py-3 rounded-2xl shadow-lg text-sm">
-          <div class="font-semibold">{{ sectionState.imageTitle }}</div>
-          <div class="text-xs text-slate-500">{{ sectionState.imageInfo[0] }}</div>
+
+        <!-- Main Image Container -->
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-dark/50 border-4 border-light/10">
+          <img :src="sectionState.image" :alt="sectionState.imageTitle"
+            class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent"></div>
         </div>
+
+        <!-- Bottom Info Card -->
+        <div class="absolute -bottom-6 -right-6 bg-light text-dark px-6 py-4 rounded-2xl shadow-2xl max-w-xs">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center">
+              <i class="fa-solid fa-coffee text-light text-xl"></i>
+            </div>
+            <div>
+              <div class="font-bold text-lg">{{ sectionState.imageTitle }}</div>
+              <div class="text-sm text-coffee-medium">{{ sectionState.imageInfo[0] }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating decoration -->
+        <div class="absolute -bottom-10 left-10 w-20 h-20 bg-accent/20 rounded-full blur-xl animate-pulse-slow"></div>
       </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+        <path
+          d="M0 0L60 10C120 20 240 40 360 46.7C480 53 600 47 720 43.3C840 40 960 40 1080 46.7C1200 53 1320 67 1380 73.3L1440 80V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V0Z"
+          fill="currentColor" class="text-light" />
+      </svg>
     </div>
   </section>
 </template>
@@ -58,20 +121,20 @@ const props = defineProps({
 
 const baseSection = {
   badge: 'Coffeehouse Artisan Sejak 2014',
-  title: 'Selamat Datang di',
-  highlight: 'Arunika Coffeehouse',
-  subtitle: 'Ruang hangat untuk bekerja, berbincang, dan menikmati kopi single origin terbaik setiap hari.',
-  primaryButton: { text: 'Lihat Menu', link: '/#/listing' },
-  secondaryButton: { text: 'Reservasi Meja', link: '/#/contact' },
-  image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80',
-  imageTitle: 'Signature Latte',
+  title: 'Cita Rasa Kopi Terbaik Untuk Setiap Momen',
+  highlight: 'Setiap Momen',
+  subtitle: 'Dari biji kopi pilihan hingga seni seduh yang sempurna, kami menghadirkan pengalaman kopi yang tak terlupakan di setiap cangkir.',
+  primaryButton: { text: 'Explore Menu', link: '/#/listing' },
+  secondaryButton: { text: 'Cari Outlet', link: '/#/listing' },
   attributes: [
     { value: '12+', label: 'Cabang di Indonesia' },
     { value: '50+', label: 'Menu Specialty' },
     { value: '4.9', label: 'Rating Rata-rata' },
   ],
-  imageBadges: ['Roasted Daily'],
-  imageInfo: ['Single origin & house blend'],
+  image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=600&fit=crop',
+  imageTitle: 'Premium Quality',
+  imageBadges: ['Specialty Coffee'],
+  imageInfo: ['Arabica & Robusta Blend'],
 };
 
 const sectionState = ref({ ...baseSection });
@@ -99,12 +162,6 @@ const parse = (data) => {
   return data;
 };
 
-const normalizeArray = (items) => {
-  if (!items) return [];
-  if (Array.isArray(items)) return items;
-  return [items];
-};
-
 const getItemByTag = (tag, allData) => {
   const section = allData?.[tag];
   if (!section) return [];
@@ -112,17 +169,10 @@ const getItemByTag = (tag, allData) => {
   return Array.isArray(section) ? section.map(parseItem) : [parseItem(section)];
 };
 
-const splitTitleHighlight = (title) => {
-  const cleanTitle = (title || '').trim();
-  if (!cleanTitle) return { title: '', highlight: '' };
-  const words = cleanTitle.split(/\s+/);
-  if (words.length <= 2) {
-    return { title: '', highlight: cleanTitle };
-  }
-  return {
-    title: words.slice(0, -2).join(' '),
-    highlight: words.slice(-2).join(' '),
-  };
+const normalizeArray = (items) => {
+  if (!items) return [];
+  if (Array.isArray(items)) return items;
+  return [items];
 };
 
 const applyContentFromProps = () => {
@@ -131,14 +181,14 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('home_badge14', source)[0] || {};
-  const mainObj = getItemByTag('home_main14', source)[0] || {};
-  const primaryBtn = getItemByTag('home_buttonDaftar14', source)[0] || {};
-  const secondaryBtn = getItemByTag('home_buttonKonsul14', source)[0] || {};
-  const imageObj = getItemByTag('home_image_title14', source)[0] || {};
-  const attributesArray = getItemByTag('home_atribut14', source) || [];
-  const imageBadgesObj = getItemByTag('home_badge_image14', source)[0] || {};
-  const imageInfoObj = getItemByTag('home_image_info14', source)[0] || {};
+  const badgeObj = getItemByTag('home_badge15', source)[0] || {};
+  const mainObj = getItemByTag('home_main15', source)[0] || {};
+  const primaryBtnObj = getItemByTag('home_buttonDaftar15', source)[0] || {};
+  const secondaryBtnObj = getItemByTag('home_buttonKonsul15', source)[0] || {};
+  const imageObj = getItemByTag('home_image_title15', source)[0] || {};
+  const attributesArray = getItemByTag('home_atribut15', source) || [];
+  const imageBadgesObj = getItemByTag('home_badge_image15', source)[0] || {};
+  const imageInfoObj = getItemByTag('home_image_info15', source)[0] || {};
 
   const attrArray = attributesArray.map((item) => {
     return {
@@ -147,23 +197,30 @@ const applyContentFromProps = () => {
     };
   });
 
-  const titleValue = getField(mainObj, 'title', 'heading') || baseSection.title;
-  const { title, highlight } = splitTitleHighlight(titleValue);
+  // Get the full title and extract last 2 words for highlight
+  const fullTitle = getField(mainObj, 'title', 'heading') || baseSection.title;
+  const titleWords = fullTitle.trim().split(/\s+/);
+  const titleOnly = titleWords.length > 2
+    ? titleWords.slice(0, -2).join(' ')
+    : fullTitle;
+  const highlight = titleWords.length > 2
+    ? titleWords.slice(-2).join(' ')
+    : baseSection.highlight;
 
   sectionState.value = {
     badge: getField(badgeObj, 'title', 'content') || baseSection.badge,
-    title,
-    highlight,
-    subtitle: getField(mainObj, 'content', 'subtitle') || baseSection.subtitle,
+    title: titleOnly,
+    highlight: highlight,
+    subtitle: getField(mainObj, 'content', 'description') || baseSection.subtitle,
     primaryButton: {
-      text: getField(primaryBtn, 'title', 'text') || baseSection.primaryButton.text,
-      link: primaryBtn.link || primaryBtn.Link || baseSection.primaryButton.link,
+      text: getField(primaryBtnObj, 'title', 'text') || baseSection.primaryButton.text,
+      link: primaryBtnObj.link || primaryBtnObj.Link || baseSection.primaryButton.link,
     },
     secondaryButton: {
-      text: getField(secondaryBtn, 'title', 'text') || baseSection.secondaryButton.text,
-      link: secondaryBtn.link || secondaryBtn.Link || baseSection.secondaryButton.link,
+      text: getField(secondaryBtnObj, 'title', 'text') || baseSection.secondaryButton.text,
+      link: secondaryBtnObj.link || secondaryBtnObj.Link || baseSection.secondaryButton.link,
     },
-    image: imageObj.image || baseSection.image,
+    image: imageObj.image || imageObj.file || imageObj.src || baseSection.image,
     imageTitle: getField(imageObj, 'title', 'content') || baseSection.imageTitle,
     attributes: attrArray.length ? attrArray : baseSection.attributes,
     imageBadges: normalizeArray(imageBadgesObj.title).filter(Boolean).length

@@ -1,38 +1,131 @@
 ﻿<template>
-  <footer class="bg-slate-900 text-slate-100 mt-auto">
-    <div class="section-container grid gap-10 md:grid-cols-3">
-      <div>
-        <div class="flex items-center gap-3">
-          <img v-if="logo" :src="logo" alt="Logo" class="h-10 w-auto" />
-          <span class="text-lg font-bold">{{ siteTitle }}</span>
-        </div>
-        <p class="mt-4 text-sm text-slate-300">
-          {{ description }}
-        </p>
-      </div>
+  <footer class="relative bg-gradient-to-br from-dark via-coffee-dark to-primary text-light overflow-hidden">
+    <!-- Decorative Background -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 left-10 w-40 h-40 bg-accent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-32 h-32 bg-secondary rounded-full blur-3xl"></div>
+    </div>
 
-      <div>
-        <h4 class="text-sm uppercase tracking-widest text-slate-400">Menu</h4>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li v-for="item in menus" :key="item.id">
-            <a :href="item.path" :target="item.target" class="hover:text-secondary transition">
-              {{ item.title }}
+    <!-- Main Footer Content -->
+    <div class="section-container relative z-10 pt-16 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Company Info -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-3">
+            <img v-if="logo" :src="logo" alt="Logo" class="h-12 w-auto" />
+            <span class="text-2xl font-bold text-secondary">{{ siteTitle }}</span>
+          </div>
+          <p class="text-secondary/80 leading-relaxed">
+            Menghadirkan pengalaman kopi terbaik dengan biji pilihan dan barista berpengalaman sejak 2014.
+          </p>
+          <!-- Social Media -->
+          <div class="flex gap-3">
+            <a v-for="social in socialLinks" :key="social.icon" :href="social.link"
+              class="w-11 h-11 rounded-xl bg-light/10 hover:bg-accent text-light flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-accent/30">
+              <i class="fab" :class="social.icon"></i>
             </a>
-          </li>
-        </ul>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-link"></i>
+            Quick Links
+          </h3>
+          <ul class="space-y-3">
+            <li v-for="item in quickLinks" :key="item.title">
+              <a :href="item.path"
+                class="text-secondary/80 hover:text-accent transition-colors flex items-center gap-2 group">
+                <i class="fa-solid fa-chevron-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                {{ item.title }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Our Services -->
+        <div>
+          <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-mug-hot"></i>
+            Layanan
+          </h3>
+          <ul class="space-y-3">
+            <li v-for="service in services" :key="service">
+              <div class="text-secondary/80 flex items-center gap-2">
+                <i class="fa-solid fa-check text-accent text-sm"></i>
+                {{ service }}
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-address-book"></i>
+            Kontak
+          </h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-envelope text-accent mt-1"></i>
+              <a href="mailto:info@coffeeshop.id" class="text-secondary/80 hover:text-accent transition-colors">
+                info@coffeeshop.id
+              </a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-phone text-accent mt-1"></i>
+              <a href="tel:+6281234567890" class="text-secondary/80 hover:text-accent transition-colors">
+                +62 812-3456-7890
+              </a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-map-marker-alt text-accent mt-1"></i>
+              <span class="text-secondary/80">
+                Jl. Raya No. 123<br />Jakarta Selatan, Indonesia
+              </span>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div>
-        <h4 class="text-sm uppercase tracking-widest text-slate-400">Kontak</h4>
-        <div class="mt-4 space-y-2 text-sm text-slate-300">
-          <p><i class="fa-solid fa-location-dot mr-2"></i>{{ address }}</p>
-          <p><i class="fa-solid fa-envelope mr-2"></i>{{ email }}</p>
-          <p><i class="fa-solid fa-phone mr-2"></i>{{ phone }}</p>
+      <!-- Newsletter Section -->
+      <div class="border-t-2 border-light/10 pt-12 pb-8">
+        <div class="max-w-2xl mx-auto text-center">
+          <h3 class="text-2xl font-bold text-secondary mb-4">
+            <i class="fa-solid fa-bell mr-2"></i>
+            Subscribe Newsletter
+          </h3>
+          <p class="text-secondary/80 mb-6">
+            Dapatkan update terbaru tentang promo dan menu baru kami
+          </p>
+          <form @submit.prevent="handleNewsletter" class="flex gap-3 max-w-md mx-auto">
+            <input v-model="newsletterEmail" type="email" required placeholder="your@email.com"
+              class="flex-1 px-5 py-3 rounded-full bg-light/10 backdrop-blur-sm border-2 border-light/20 focus:border-accent focus:ring-4 focus:ring-accent/20 outline-none text-light placeholder-secondary/50 transition-all" />
+            <button type="submit"
+              class="px-6 py-3 rounded-full bg-gradient-to-r from-accent to-accent-600 text-dark font-bold hover:shadow-xl hover:shadow-accent/30 hover:scale-105 transition-all duration-300">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t-2 border-light/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-secondary/70 text-sm">
+          &copy; {{ currentYear }} {{ siteTitle }}. All rights reserved.
+        </p>
+        <div class="flex gap-6 text-sm">
+          <a href="#" class="text-secondary/70 hover:text-accent transition-colors">Privacy Policy</a>
+          <a href="#" class="text-secondary/70 hover:text-accent transition-colors">Terms of Service</a>
+          <a href="#" class="text-secondary/70 hover:text-accent transition-colors">Cookie Policy</a>
         </div>
       </div>
     </div>
-    <div class="border-t border-slate-700 text-center text-xs text-slate-400 py-4">
-      © {{ new Date().getFullYear() }} {{ siteTitle }}. All rights reserved.
+
+    <!-- Coffee Bean Decoration -->
+    <div class="absolute bottom-0 left-0 text-light/5 text-9xl transform -rotate-12">
+      <i class="fa-solid fa-mug-hot"></i>
     </div>
   </footer>
 </template>
@@ -49,43 +142,40 @@ const props = defineProps({
 });
 
 const siteInfo = inject('siteInfo', {});
-const menus = ref([]);
 const logo = ref('');
+const newsletterEmail = ref('');
 
+const currentYear = computed(() => new Date().getFullYear());
 const siteTitle = computed(() => props.settings?.site_title || siteInfo?.site_title || 'Coffee Shop');
-const description = computed(() => props.settings?.site_description || siteInfo?.site_description || 'Coffee shop dengan biji terbaik dan suasana hangat.');
-const address = computed(() => props.settings?.address || siteInfo?.address || 'Jakarta, Indonesia');
-const email = computed(() => props.settings?.email || siteInfo?.email || 'info@example.com');
-const phone = computed(() => props.settings?.phone || siteInfo?.phone || '+62 812-0000-0000');
+
+const quickLinks = ref([
+  { title: 'Home', path: '#' },
+  { title: 'About', path: '/#/#about' },
+  { title: 'Menu', path: '#' },
+  { title: 'Outlet', path: '/#/listing' },
+  { title: 'Contact', path: '/#/contact' },
+]);
+
+const services = ref([
+  'Dine In',
+  'Take Away',
+  'Delivery Service',
+  'Catering',
+  'Private Events',
+]);
+
+const socialLinks = ref([
+  { icon: 'fa-facebook-f', link: '#' },
+  { icon: 'fa-instagram', link: '#' },
+  { icon: 'fa-twitter', link: '#' },
+  { icon: 'fa-youtube', link: '#' },
+  { icon: 'fa-whatsapp', link: '#' },
+]);
 
 const joinUrl = (base, path) => {
   if (!base || !path) return path || '';
   if (/^https?:\/\//i.test(path)) return path;
   return `${base.replace(/\/$/, '')}/${String(path).replace(/^\//, '')}`;
-};
-
-const defaultMenuItems = [
-  { id: 1, title: 'Home', path: '#home', target: '_self' },
-  { id: 2, title: 'Menu', path: '#properties', target: '_self' },
-  { id: 3, title: 'Contact', path: '#contact', target: '_self' },
-];
-
-const fetchFooterMenu = async () => {
-  try {
-    const response = await axios.get(API_ENDPOINTS.FOOTER_MENU);
-    const items = response?.data?.data || response?.data || [];
-    menus.value = items.length
-      ? items.map((item) => ({
-          id: item.id,
-          title: item.title || item.label || item.name,
-          path: item.path || item.url || item.link || '/',
-          target: item.target || '_self',
-        }))
-      : defaultMenuItems;
-  } catch (error) {
-    console.warn('Failed to fetch footer menu', error);
-    menus.value = defaultMenuItems;
-  }
 };
 
 const fetchLogo = async () => {
@@ -101,9 +191,12 @@ const fetchLogo = async () => {
   }
 };
 
+const handleNewsletter = () => {
+  alert('Terima kasih sudah subscribe! Kami akan mengirimkan update terbaru ke email Anda.');
+  newsletterEmail.value = '';
+};
+
 onMounted(() => {
-  menus.value = props.menuItems?.length ? props.menuItems : defaultMenuItems;
-  fetchFooterMenu();
   fetchLogo();
 });
 </script>

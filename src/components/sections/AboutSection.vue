@@ -1,36 +1,54 @@
 <template>
-  <section class="section-container">
-    <div class="grid gap-10 lg:grid-cols-2 items-center">
-      <div class="relative">
-        <img :src="sectionState.image" alt="About" class="rounded-3xl shadow-2xl w-full object-cover" />
-        <div class="absolute -bottom-6 left-6 bg-white rounded-2xl shadow-lg px-5 py-4">
-          <div class="text-xs uppercase tracking-widest text-slate-500">Our Craft</div>
-          <div class="text-lg font-semibold text-slate-900">Small batch roasting every day</div>
+  <section class="section-container py-20">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in">
+      <span
+        class="inline-block px-5 py-2 rounded-full bg-secondary text-primary font-semibold text-sm uppercase tracking-wider mb-4">
+        {{ sectionState.badge }}
+      </span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6">
+        {{ sectionState.title }}
+      </h2>
+      <p class="text-lg text-coffee-medium leading-relaxed">
+        {{ sectionState.subtitle }}
+      </p>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left: Image -->
+      <div class="relative animate-slide-up">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+          <img :src="sectionState.image" :alt="sectionState.imageTitle"
+            class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent"></div>
         </div>
+        <!-- Floating Badge -->
+        <!-- <div class="absolute -bottom-6 -right-6 bg-accent text-light px-8 py-6 rounded-2xl shadow-2xl">
+          <div class="text-4xl font-bold">{{ sectionState.imageCaption }}</div>
+          <div class="text-sm mt-1">Years of Excellence</div>
+        </div> -->
       </div>
-      <div>
-        <span
-          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-xs uppercase tracking-widest text-primary">
-          {{ sectionState.badge }}
-        </span>
-        <h2 class="mt-4 text-3xl font-bold text-slate-900">{{ sectionState.title }}</h2>
-        <p class="mt-4 text-slate-600">{{ sectionState.subtitle }}</p>
 
-        <ul class="mt-6 space-y-4 text-sm text-slate-600">
-          <li v-for="item in sectionState.attributes" :key="item.title" class="flex items-start gap-3">
-            <i class="fa-solid fa-check text-secondary mt-1"></i>
-            <div>
-              <div class="font-semibold text-slate-900">{{ item.title }}</div>
-              <div class="text-slate-600">{{ item.content }}</div>
+      <!-- Right: Attributes -->
+      <div class="space-y-6 animate-slide-in-right">
+        <div v-for="(item, index) in sectionState.attributes" :key="index" class="group">
+          <div
+            class="bg-gradient-to-br from-light to-secondary rounded-2xl p-6 border-2 border-transparent hover:border-accent transition-all duration-300 hover:shadow-xl hover:shadow-accent/20">
+            <div class="flex items-start gap-4">
+              <div
+                class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-light text-2xl group-hover:scale-110 transition-transform">
+                <i :class="getAttributeIcon(index)" class="fa-solid"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">
+                  {{ item.title }}
+                </h3>
+                <p class="text-coffee-medium leading-relaxed">
+                  {{ item.content }}
+                </p>
+              </div>
             </div>
-          </li>
-        </ul>
-
-        <div class="mt-8 grid grid-cols-2 gap-4">
-          <div v-for="stat in sectionState.stats" :key="stat.label"
-            class="rounded-2xl bg-white shadow-sm border border-slate-200 px-4 py-3">
-            <div class="text-xl font-bold text-slate-900">{{ stat.value }}</div>
-            <div class="text-xs text-slate-500 uppercase tracking-widest">{{ stat.label }}</div>
           </div>
         </div>
       </div>
@@ -54,24 +72,38 @@ const props = defineProps({
 
 const baseSection = {
   badge: 'Tentang Kami',
-  title: 'Coffeehouse dengan standar roastery modern',
-  subtitle:
-    'Arunika Coffeehouse berdiri untuk merayakan kopi lokal. Kami meracik biji terbaik, menyeduh dengan presisi, dan menyajikan pengalaman hangat setiap kunjungan.',
-  image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=80',
+  title: 'Passion untuk Kopi Berkualitas',
+  subtitle: 'Kami berkomitmen menghadirkan pengalaman kopi terbaik dengan biji pilihan dan barista berpengalaman.',
+  image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&h=600&fit=crop',
+  imageTitle: 'Our Story',
+  imageCaption: '10+',
   attributes: [
-    { title: 'Single origin terkurasi', content: 'Biji kopi pilihan dari berbagai daerah' },
-    { title: 'Roasting harian di central lab', content: 'Kesegaran terjaga setiap waktu' },
-    { title: 'Barista tersertifikasi', content: 'Tim profesional dengan standar tinggi' }
-  ],
-  stats: [
-    { value: '2014', label: 'Berdiri' },
-    { value: '12', label: 'Cabang' },
-    { value: '25', label: 'Barista' },
-    { value: '1200+', label: 'Member aktif' },
+    {
+      title: 'Biji Kopi Pilihan',
+      content: 'Hanya menggunakan biji kopi arabica dan robusta terbaik dari petani lokal.',
+    },
+    {
+      title: 'Barista Profesional',
+      content: 'Tim barista bersertifikat dengan pengalaman lebih dari 5 tahun.',
+    },
+    {
+      title: 'Suasana Nyaman',
+      content: 'Ruang yang dirancang untuk relaksasi dan produktivitas Anda.',
+    },
+    {
+      title: 'Harga Bersahabat',
+      content: 'Kualitas premium dengan harga yang terjangkau untuk semua kalangan.',
+    },
   ],
 };
 
 const sectionState = ref({ ...baseSection });
+
+const attributeIcons = ['fa-seedling', 'fa-user-tie', 'fa-couch', 'fa-tag'];
+
+const getAttributeIcon = (index) => {
+  return attributeIcons[index] || 'fa-check-circle';
+};
 
 const getCachedHomeData = () => {
   if (typeof window === 'undefined') return null;
@@ -109,22 +141,23 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('about_badge14', source)[0] || {};
-  const mainObj = getItemByTag('about_main14', source)[0] || {};
-  const attributesArray = getItemByTag('about_atribut14', source) || [];
+  const badgeObj = getItemByTag('about_badge15', source)[0] || {};
+  const mainObj = getItemByTag('about_main15', source)[0] || {};
+  const attributesArray = getItemByTag('about_atribut15', source) || [];
 
-  const attrArray = attributesArray.map((item) => ({
+  const attributes = attributesArray.map((item) => ({
     title: item.title || item.name || '',
-    content: item.content || item.description || ''
+    content: item.content || item.description || '',
   }));
 
   sectionState.value = {
     badge: getField(badgeObj, 'title', 'content') || baseSection.badge,
     title: getField(mainObj, 'title', 'heading') || baseSection.title,
     subtitle: getField(mainObj, 'content', 'subtitle') || baseSection.subtitle,
-    image: mainObj.image || baseSection.image,
-    attributes: attrArray.length ? attrArray : baseSection.attributes,
-    stats: baseSection.stats,
+    image: mainObj.image || mainObj.file || mainObj.src || baseSection.image,
+    imageTitle: getField(mainObj, 'title', 'heading') || baseSection.imageTitle,
+    imageCaption: mainObj.caption || mainObj.description || baseSection.imageCaption,
+    attributes: attributes.length ? attributes : baseSection.attributes,
   };
 };
 

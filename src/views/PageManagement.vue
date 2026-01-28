@@ -1,13 +1,29 @@
 ﻿<template>
   <main class="bg-white text-slate-900">
-    <section id="home"><HeroSection :page-data="pageData" /></section>
-    <section id="about"><AboutSection :page-data="pageData" /></section>
-    <section id="properties"><CafeListSection :page-data="pageData" /></section>
-    <section id="featured"><FeaturedPropertiesSection :page-data="pageData" /></section>
-    <section id="services"><ServicesSection :page-data="pageData" /></section>
-    <section id="testimonials"><TestimonialsSection /></section>
-    <section id="faq"><FAQSection :page-data="pageData" /></section>
-    <section id="contact"><ContactSection :page-data="pageData" /></section>
+    <section id="home">
+      <HeroSection :page-data="pageData" />
+    </section>
+    <section id="about">
+      <AboutSection :page-data="pageData" />
+    </section>
+    <section id="properties">
+      <CafeListSection :page-data="pageData" />
+    </section>
+    <section id="featured">
+      <FeaturedCafeSection :page-data="pageData" />
+    </section>
+    <section id="services">
+      <ServicesSection :page-data="pageData" />
+    </section>
+    <section id="testimonials">
+      <TestimonialsSection />
+    </section>
+    <section id="faq">
+      <FAQSection :page-data="pageData" />
+    </section>
+    <section id="contact">
+      <ContactSection :page-data="pageData" />
+    </section>
   </main>
 </template>
 
@@ -18,7 +34,7 @@ import { API_ENDPOINTS } from '@/config/api';
 import HeroSection from '@/components/sections/HeroSection.vue';
 import AboutSection from '@/components/sections/AboutSection.vue';
 import CafeListSection from '@/components/sections/CafeListSection.vue';
-import FeaturedPropertiesSection from '@/components/sections/FeaturedPropertiesSection.vue';
+import FeaturedCafeSection from '@/components/sections/FeaturedCafeSection.vue';
 import ServicesSection from '@/components/sections/ServicesSection.vue';
 import TestimonialsSection from '@/components/sections/TestimonialsSection.vue';
 import FAQSection from '@/components/sections/FAQSection.vue';
