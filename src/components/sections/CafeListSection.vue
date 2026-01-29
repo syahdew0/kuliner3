@@ -59,7 +59,8 @@
 
             <!-- Content -->
             <div class="p-6">
-              <p class="text-coffee-medium mb-4 line-clamp-2">{{ listing.post?.excerpt || 'Kunjungi outlet kami dan nikmati pengalaman kopi terbaik.' }}</p>
+              <p class="text-coffee-medium mb-4 line-clamp-2">
+                {{ listing.post?.excerpt || 'Kunjungi outlet dimsum kami dan nikmati dimsum mentai terbaik.' }}</p>
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2 text-sm text-coffee-medium">
                   <i class="fa-solid fa-clock"></i>
@@ -133,10 +134,10 @@ const props = defineProps({
 
 const baseSection = {
   badge: 'Lokasi Kami',
-  title: 'Temukan Outlet Terdekat',
-  subtitle: 'Kunjungi outlet kami di berbagai lokasi dan nikmati pengalaman kopi terbaik.',
+  title: 'Temukan Outlet Dimsum Mentai Terdekat',
+  subtitle: 'Kunjungi outlet kami di berbagai lokasi dan nikmati dimsum mentai segar dan lezat.',
   chips: ['Jakarta', 'Bandung', 'Surabaya', 'Bali'],
-  button: { text: 'Lihat  Outlet', link: '/#/listing' },
+  button: { text: 'Lihat Semua Outlet', link: '/#/listing' },
 };
 
 const sectionState = ref({ ...baseSection });
@@ -273,9 +274,9 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('cafeList_badge15', source)[0] || {};
-  const mainObj = getItemByTag('cafeList_main15', source)[0] || {};
-  const buttonObj = getItemByTag('cafeList_button15', source)[0] || {};
+  const badgeObj = getItemByTag('cafeList_badge16', source)[0] || {};
+  const mainObj = getItemByTag('cafeList_main16', source)[0] || {};
+  const buttonObj = getItemByTag('cafeList_button16', source)[0] || {};
 
   sectionState.value = {
     ...sectionState.value,

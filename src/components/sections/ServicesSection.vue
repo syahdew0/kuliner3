@@ -65,22 +65,22 @@ const props = defineProps({
 
 const baseSection = {
   badge: 'Layanan Kami',
-  title: 'Pengalaman Terbaik di Setiap Kunjungan',
-  subtitle: 'Kami menyediakan berbagai layanan untuk memenuhi kebutuhan kopi Anda.',
+  title: 'Pengalaman Terbaik di Setiap Pesanan',
+  subtitle: 'Kami menyediakan berbagai layanan untuk memenuhi kebutuhan dimsum mentai Anda.',
   items: [
     {
       title: 'Dine In',
-      content: 'Nikmati kopi favorit Anda di tempat dengan suasana yang nyaman dan menyenangkan.',
-      icon: 'fa-mug-hot',
+      content: 'Nikmati dimsum mentai favorit Anda di tempat dengan suasana yang nyaman.',
+      icon: 'fa-utensils',
     },
     {
       title: 'Take Away',
-      content: 'Pesan dan bawa kopi Anda untuk dinikmati di mana saja dengan kemasan premium.',
+      content: 'Pesan dan bawa dimsum untuk dinikmati di rumah dengan kemasan higienis.',
       icon: 'fa-bag-shopping',
     },
     {
       title: 'Delivery',
-      content: 'Kami antar kopi kesukaan Anda ke tempat Anda dengan cepat dan aman.',
+      content: 'Kami antar dimsum kesukaan Anda ke tempat Anda dengan cepat dan aman.',
       icon: 'fa-motorcycle',
     },
   ],
@@ -124,9 +124,9 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('service_badge15', source)[0] || {};
-  const mainObj = getItemByTag('service_main15', source)[0] || {};
-  const itemsArray = getItemByTag('service_item15', source) || [];
+  const badgeObj = getItemByTag('service_badge16', source)[0] || {};
+  const mainObj = getItemByTag('service_main16', source)[0] || {};
+  const itemsArray = getItemByTag('service_item16', source) || [];
 
   const items = itemsArray.map((item) => ({
     title: item.title || item.name || '',

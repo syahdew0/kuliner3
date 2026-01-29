@@ -51,9 +51,11 @@
 
             <!-- Author Info -->
             <div class="flex items-center gap-4 pt-4 border-t-2 border-coffee-light/30">
-              <div
-                class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-light font-bold text-xl shadow-lg">
-                {{ getInitials(testimonial.name) }}
+              <img v-if="testimonial.avatar" :src="testimonial.avatar" :alt="testimonial.name"
+                class="w-14 h-14 rounded-full object-cover border-2 border-secondary" />
+              <div v-else
+                class="w-14 h-14 rounded-full bg-secondary/30 flex items-center justify-center border-2 border-secondary">
+                <i class="fas fa-user text-primary text-xl"></i>
               </div>
               <div>
                 <div class="font-bold text-dark">{{ testimonial.name }}</div>
@@ -95,15 +97,6 @@ const baseSection = {
 const sectionState = ref({ ...baseSection });
 const testimonials = ref([]);
 const isLoading = ref(true);
-
-const getInitials = (name) => {
-  if (!name) return '?';
-  const parts = name.split(' ');
-  if (parts.length >= 2) {
-    return (parts[0][0] + parts[1][0]).toUpperCase();
-  }
-  return name.substring(0, 2).toUpperCase();
-};
 
 const getCachedHomeData = () => {
   if (typeof window === 'undefined') return null;
@@ -155,8 +148,8 @@ const applyContentFromProps = () => {
 
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('testimoni_badge15', source)[0] || {};
-  const titleObj = getItemByTag('testimoni_title15', source)[0] || {};
+  const badgeObj = getItemByTag('testimoni_badge16', source)[0] || {};
+  const titleObj = getItemByTag('testimoni_title16', source)[0] || {};
 
   sectionState.value = {
     badge: getField(badgeObj, 'title', 'content') || baseSection.badge,
@@ -184,23 +177,23 @@ const fetchTestimonials = async () => {
       {
         id: 1,
         name: 'Sarah Johnson',
-        role: 'Coffee Enthusiast',
+        role: 'Ibu Rumah Tangga',
         avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop',
-        content: '"Kopi terbaik yang pernah saya coba! Barista yang ramah dan suasana yang nyaman membuat saya selalu kembali lagi."',
+        content: '"Dimsum mentai nya enak banget! Anak-anak suka sekali. Saus mentainya pas banget tingkat pedasnya."',
       },
       {
         id: 2,
         name: 'Michael Chen',
-        role: 'Food Blogger',
+        role: 'Karyawan Swasta',
         avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop',
-        content: '"Tempat yang sempurna untuk bekerja sambil menikmati kopi berkualitas. WiFi cepat dan suasana tenang."',
+        content: '"Langganan dimsum mentai di sini. Harganya terjangkau dan porsinya pas. Cocok untuk makan siang."',
       },
       {
         id: 3,
         name: 'Amanda Rodriguez',
-        role: 'Freelancer',
+        role: 'Mahasiswa',
         avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop',
-        content: '"Menu yang beragam dan harga yang reasonable. Saya suka banget cold brew mereka!"',
+        content: '"Dimsum mentai favorit! Harganya ramah dikantong mahasiswa. Delivery juga cepat dan selalu panas!"',
       },
     ];
   } finally {

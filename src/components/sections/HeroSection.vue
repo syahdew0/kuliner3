@@ -1,101 +1,122 @@
 <template>
-  <section
-    class="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-dark via-coffee-dark to-primary">
-    <!-- Animated background elements -->
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-20 left-10 w-32 h-32 bg-accent rounded-full blur-3xl animate-float"></div>
-      <div class="absolute bottom-32 right-20 w-40 h-40 bg-secondary rounded-full blur-3xl animate-float"
-        style="animation-delay: 1s;"></div>
-      <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-light rounded-full blur-2xl animate-pulse-slow"></div>
-    </div>
-
-    <!-- Gradient overlay -->
-    <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent"></div>
-
-    <div class="section-container relative z-10 grid gap-12 lg:grid-cols-2 items-center py-20">
-      <!-- Content -->
-      <div class="space-y-8 animate-slide-up">
-        <span
-          class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-secondary/20 backdrop-blur-sm border border-secondary/30 text-secondary text-sm font-semibold uppercase tracking-wider">
-          <i class="fa-solid fa-mug-hot"></i>
-          {{ sectionState.badge }}
-        </span>
-
-        <div>
-          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-light mb-4">
-            {{ sectionState.title }}
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary mt-2">
-              {{ sectionState.highlight }}
-            </span>
-          </h1>
-          <p class="text-lg md:text-xl text-secondary/90 max-w-2xl leading-relaxed">
-            {{ sectionState.subtitle }}
-          </p>
-        </div>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap gap-4">
-          <a :href="sectionState.primaryButton.link"
-            class="px-8 py-4 rounded-full bg-gradient-to-r from-accent to-accent-600 text-light font-bold text-lg shadow-xl shadow-accent/30 hover:shadow-2xl hover:shadow-accent/50 hover:scale-105 transition-all duration-300">
-            {{ sectionState.primaryButton.text }}
-          </a>
-          <a :href="sectionState.secondaryButton.link"
-            class="px-8 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-lg hover:bg-secondary hover:text-dark transition-all duration-300">
-            {{ sectionState.secondaryButton.text }}
-          </a>
-        </div>
-
-        <!-- Stats -->
-        <div class="flex flex-wrap gap-6 pt-6">
-          <div v-for="attr in sectionState.attributes" :key="attr.label" class="group">
-            <div
-              class="bg-light/10 backdrop-blur-md rounded-2xl px-6 py-4 border border-light/20 hover:border-accent/50 transition-all hover:scale-105">
-              <div class="text-4xl font-bold text-accent group-hover:text-secondary transition-colors">
-                {{ attr.value }}
-              </div>
-              <div class="text-secondary/80 text-sm mt-1">{{ attr.label }}</div>
-            </div>
-          </div>
-        </div>
+  <section class="relative min-h-[90vh] overflow-hidden bg-dark">
+    <!-- Diagonal Image Background -->
+    <div class="absolute inset-0">
+      <!-- Image with diagonal clip -->
+      <div class="absolute inset-0 lg:clip-diagonal">
+        <img :src="sectionState.image" :alt="sectionState.imageTitle"
+          class="w-full h-full object-cover opacity-40 lg:opacity-60" />
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/80 via-dark/70 to-accent/60"></div>
       </div>
 
-      <!-- Hero Image -->
-      <div class="relative animate-slide-in-right">
-        <!-- Top Badge -->
-        <div
-          class="absolute -top-4 -left-4 z-20 bg-accent text-light px-5 py-2 rounded-xl shadow-lg font-semibold text-sm backdrop-blur-sm animate-float">
-          <i class="fa-solid fa-star mr-2"></i>
-          {{ sectionState.imageBadges[0] }}
-        </div>
+      <!-- Animated background elements -->
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-20 left-10 w-32 h-32 bg-accent rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-32 right-20 w-40 h-40 bg-secondary rounded-full blur-3xl animate-float"
+          style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-light rounded-full blur-2xl animate-pulse-slow"></div>
+      </div>
+    </div>
 
-        <!-- Main Image Container -->
-        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-dark/50 border-4 border-light/10">
-          <img :src="sectionState.image" :alt="sectionState.imageTitle"
-            class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent"></div>
-        </div>
+    <!-- Content Container -->
+    <div class="section-container relative z-10 min-h-[90vh] flex items-center py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+        <!-- Left Content -->
+        <div class="space-y-8 animate-slide-up order-2 lg:order-1">
+          <span
+            class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-accent/20 backdrop-blur-sm border border-accent/30 text-accent text-sm font-semibold uppercase tracking-wider">
+            <i class="fa-solid fa-bowl-rice"></i>
+            {{ sectionState.badge }}
+          </span>
 
-        <!-- Bottom Info Card -->
-        <div class="absolute -bottom-6 -right-6 bg-light text-dark px-6 py-4 rounded-2xl shadow-2xl max-w-xs">
-          <div class="flex items-center gap-3">
-            <div
-              class="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center">
-              <i class="fa-solid fa-coffee text-light text-xl"></i>
-            </div>
-            <div>
-              <div class="font-bold text-lg">{{ sectionState.imageTitle }}</div>
-              <div class="text-sm text-coffee-medium">{{ sectionState.imageInfo[0] }}</div>
+          <div>
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-light mb-4">
+              {{ sectionState.title }}
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary mt-2">
+                {{ sectionState.highlight }}
+              </span>
+            </h1>
+            <p class="text-lg md:text-xl text-secondary/90 max-w-2xl leading-relaxed">
+              {{ sectionState.subtitle }}
+            </p>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-4">
+            <a :href="sectionState.primaryButton.link"
+              class="px-8 py-4 rounded-full bg-gradient-to-r from-accent to-accent-600 text-light font-bold text-lg shadow-xl shadow-accent/30 hover:shadow-2xl hover:shadow-accent/50 hover:scale-105 transition-all duration-300">
+              {{ sectionState.primaryButton.text }}
+            </a>
+            <a :href="sectionState.secondaryButton.link"
+              class="px-8 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-lg hover:bg-secondary hover:text-dark transition-all duration-300">
+              {{ sectionState.secondaryButton.text }}
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-6 pt-6">
+            <div v-for="attr in sectionState.attributes" :key="attr.label" class="group">
+              <div
+                class="bg-light/10 backdrop-blur-md rounded-2xl px-6 py-4 border border-light/20 hover:border-accent/50 transition-all hover:scale-105">
+                <div class="text-4xl font-bold text-accent group-hover:text-secondary transition-colors">
+                  {{ attr.value }}
+                </div>
+                <div class="text-secondary/80 text-sm mt-1">{{ attr.label }}</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Floating decoration -->
-        <div class="absolute -bottom-10 left-10 w-20 h-20 bg-accent/20 rounded-full blur-xl animate-pulse-slow"></div>
+        <!-- Right - Floating Cards -->
+        <div class="relative animate-slide-in-right order-1 lg:order-2 min-h-[400px] lg:min-h-[500px]">
+          <!-- Top Badge Card -->
+          <div
+            class="absolute top-0 right-0 lg:top-10 lg:right-10 z-20 bg-accent text-light px-6 py-3 rounded-2xl shadow-2xl font-semibold backdrop-blur-sm animate-float max-w-xs">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-star text-2xl"></i>
+              <div>
+                <div class="text-sm opacity-90">Featured</div>
+                <div class="text-lg font-bold">{{ sectionState.imageBadges[0] }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Info Card -->
+          <div
+            class="absolute bottom-0 left-0 lg:bottom-20 lg:left-10 bg-light/95 backdrop-blur-md text-dark px-8 py-6 rounded-3xl shadow-2xl max-w-sm border-2 border-accent/20 animate-float"
+            style="animation-delay: 0.5s;">
+            <div class="flex items-center gap-4 mb-4">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-utensils text-light text-2xl"></i>
+              </div>
+              <div>
+                <div class="font-bold text-2xl text-dark">{{ sectionState.imageTitle }}</div>
+                <div class="text-sm text-coffee-medium">{{ sectionState.imageInfo[0] }}</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <div class="flex-1 bg-accent/10 rounded-xl px-4 py-2 text-center">
+                <div class="text-2xl font-bold text-accent">100%</div>
+                <div class="text-xs text-coffee-medium">Halal</div>
+              </div>
+              <div class="flex-1 bg-primary/10 rounded-xl px-4 py-2 text-center">
+                <div class="text-2xl font-bold text-primary">Fresh</div>
+                <div class="text-xs text-coffee-medium">Daily</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating decoration circles -->
+          <div class="absolute top-1/2 right-1/4 w-32 h-32 bg-accent/20 rounded-full blur-2xl animate-pulse-slow"></div>
+          <div class="absolute bottom-1/3 right-10 w-20 h-20 bg-secondary/20 rounded-full blur-xl animate-float"
+            style="animation-delay: 1.5s;"></div>
+        </div>
       </div>
     </div>
 
     <!-- Wave Divider -->
-    <div class="absolute bottom-0 left-0 right-0">
+    <div class="absolute bottom-0 left-0 right-0 z-20">
       <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
         <path
           d="M0 0L60 10C120 20 240 40 360 46.7C480 53 600 47 720 43.3C840 40 960 40 1080 46.7C1200 53 1320 67 1380 73.3L1440 80V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V0Z"
@@ -120,21 +141,21 @@ const props = defineProps({
 });
 
 const baseSection = {
-  badge: 'Coffeehouse Artisan Sejak 2014',
-  title: 'Cita Rasa Kopi Terbaik Untuk Setiap Momen',
-  highlight: 'Setiap Momen',
-  subtitle: 'Dari biji kopi pilihan hingga seni seduh yang sempurna, kami menghadirkan pengalaman kopi yang tak terlupakan di setiap cangkir.',
-  primaryButton: { text: 'Explore Menu', link: '/#/listing' },
+  badge: 'UMKM Dimsum Mentai Sejak 2018',
+  title: 'Dimsum Mentai Lezat untuk Setiap Momen Spesial',
+  highlight: 'Setiap Momen Spesial',
+  subtitle: 'Dari bahan berkualitas hingga resep autentik, kami menghadirkan dimsum mentai dengan cita rasa yang tak terlupakan di setiap gigitan.',
+  primaryButton: { text: 'Lihat Menu', link: '/#/listing' },
   secondaryButton: { text: 'Cari Outlet', link: '/#/listing' },
   attributes: [
-    { value: '12+', label: 'Cabang di Indonesia' },
-    { value: '50+', label: 'Menu Specialty' },
-    { value: '4.9', label: 'Rating Rata-rata' },
+    { value: '15+', label: 'Outlet di Indonesia' },
+    { value: '30+', label: 'Varian Menu' },
+    { value: '4.8', label: 'Rating Pelanggan' },
   ],
-  image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=600&fit=crop',
-  imageTitle: 'Premium Quality',
-  imageBadges: ['Specialty Coffee'],
-  imageInfo: ['Arabica & Robusta Blend'],
+  image: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=800&h=600&fit=crop',
+  imageTitle: 'Kualitas Premium',
+  imageBadges: ['Dimsum Mentai'],
+  imageInfo: ['Bahan Segar & Halal'],
 };
 
 const sectionState = ref({ ...baseSection });
@@ -181,14 +202,14 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('home_badge15', source)[0] || {};
-  const mainObj = getItemByTag('home_main15', source)[0] || {};
-  const primaryBtnObj = getItemByTag('home_buttonDaftar15', source)[0] || {};
-  const secondaryBtnObj = getItemByTag('home_buttonKonsul15', source)[0] || {};
-  const imageObj = getItemByTag('home_image_title15', source)[0] || {};
-  const attributesArray = getItemByTag('home_atribut15', source) || [];
-  const imageBadgesObj = getItemByTag('home_badge_image15', source)[0] || {};
-  const imageInfoObj = getItemByTag('home_image_info15', source)[0] || {};
+  const badgeObj = getItemByTag('home_badge16', source)[0] || {};
+  const mainObj = getItemByTag('home_main16', source)[0] || {};
+  const primaryBtnObj = getItemByTag('home_buttonDaftar16', source)[0] || {};
+  const secondaryBtnObj = getItemByTag('home_buttonKonsul16', source)[0] || {};
+  const imageObj = getItemByTag('home_image_title16', source)[0] || {};
+  const attributesArray = getItemByTag('home_atribut16', source) || [];
+  const imageBadgesObj = getItemByTag('home_badge_image16', source)[0] || {};
+  const imageInfoObj = getItemByTag('home_image_info16', source)[0] || {};
 
   const attrArray = attributesArray.map((item) => {
     return {
@@ -242,3 +263,15 @@ onMounted(() => {
   applyContentFromProps();
 });
 </script>
+
+<style scoped>
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+}
+
+@media (max-width: 1023px) {
+  .clip-diagonal {
+    clip-path: none;
+  }
+}
+</style>

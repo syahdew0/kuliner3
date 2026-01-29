@@ -28,7 +28,7 @@
               <div
                 class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-light transition-transform"
                 :class="{ 'rotate-180': activeIndex === index }">
-                <i class="fa-solid fa-mug-hot text-xl"></i>
+                <i class="fa-solid fa-quote-left text-xl"></i>
               </div>
               <!-- Question Text -->
               <h3 class="text-lg md:text-xl font-bold text-dark group-hover:text-primary transition-colors">
@@ -59,15 +59,6 @@
       </div>
     </div>
 
-    <!-- Contact CTA -->
-    <div class="text-center mt-12">
-      <p class="text-coffee-medium mb-4">Masih ada pertanyaan?</p>
-      <a href="/#/contact"
-        class="inline-flex items-center gap-3 px-8 py-4 rounded-full border-2 border-primary text-primary font-bold text-lg hover:bg-primary hover:text-light transition-all duration-300 hover:shadow-lg">
-        <i class="fa-solid fa-comment-dots"></i>
-        Hubungi Kami
-      </a>
-    </div>
   </section>
 </template>
 
@@ -87,24 +78,24 @@ const props = defineProps({
 
 const baseSection = {
   badge: 'FAQ',
-  title: 'Pertanyaan yang Sering Diajukan',
-  subtitle: 'Temukan jawaban atas pertanyaan umum seputar layanan kami.',
+  title: 'Pertanyaan yang Sering Diajukan .',
+  subtitle: 'Temukan jawaban atas pertanyaan umum seputar dimsum mentai kami.',
   items: [
     {
       question: 'Jam operasional outlet?',
-      answer: 'Sebagian besar outlet kami buka dari pukul 08:00 hingga 22:00. Namun, jam operasional dapat berbeda untuk setiap lokasi. Silakan cek informasi detail di halaman outlet masing-masing.',
+      answer: 'Sebagian besar outlet kami buka dari pukul 10:00 hingga 21:00. Namun, jam operasional dapat berbeda untuk setiap lokasi. Silakan cek informasi detail di halaman outlet masing-masing.',
     },
     {
       question: 'Apakah tersedia layanan delivery?',
       answer: 'Ya, kami menyediakan layanan delivery melalui berbagai platform seperti GoFood, GrabFood, dan ShopeeFood. Anda juga bisa pesan langsung melalui website kami.',
     },
     {
-      question: 'Apakah bisa reservasi tempat?',
-      answer: 'Tentu! Anda bisa melakukan reservasi melalui website kami atau menghubungi outlet langsung. Reservasi sangat direkomendasikan untuk acara khusus atau kunjungan grup.',
+      question: 'Apakah dimsum mentai halal?',
+      answer: 'Ya, semua produk kami dijamin halal dan telah mendapatkan sertifikasi halal MUI. Kami menggunakan bahan-bahan berkualitas dari supplier yang terpercaya.',
     },
     {
-      question: 'Apakah ada menu untuk vegetarian?',
-      answer: 'Ya, kami menyediakan berbagai pilihan menu vegetarian dan vegan. Silakan tanyakan kepada barista kami untuk rekomendasi menu sesuai preferensi Anda.',
+      question: 'Apakah ada paket untuk acara?',
+      answer: 'Tentu! Kami menyediakan paket catering untuk acara seperti ulang tahun, arisan, gathering, dan acara lainnya. Hubungi kami untuk informasi lebih lanjut tentang paket dan harga.',
     },
   ],
 };
@@ -152,9 +143,9 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('faq_badge15', source)[0] || {};
-  const mainObj = getItemByTag('faq_main15', source)[0] || {};
-  const itemsArray = getItemByTag('faq_item15', source) || [];
+  const badgeObj = getItemByTag('faq_title16', source)[0] || {};
+  const mainObj = getItemByTag('faq_main16', source)[0] || {};
+  const itemsArray = getItemByTag('faq_item16', source) || [];
 
   const items = itemsArray.map((item) => ({
     question: item.title || item.question || '',

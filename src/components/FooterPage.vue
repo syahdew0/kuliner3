@@ -16,7 +16,7 @@
             <span class="text-2xl font-bold text-secondary">{{ siteTitle }}</span>
           </div>
           <p class="text-secondary/80 leading-relaxed">
-            Menghadirkan pengalaman kopi terbaik dengan biji pilihan dan barista berpengalaman sejak 2014.
+            {{ footerDescription }}
           </p>
           <!-- Social Media -->
           <div class="flex gap-3">
@@ -30,8 +30,8 @@
         <!-- Quick Links -->
         <div>
           <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
-            <i class="fa-solid fa-link"></i>
-            Quick Links
+            <i class="fa-solid" :class="sectionTitles.quickLinks.icon"></i>
+            {{ sectionTitles.quickLinks.title }}
           </h3>
           <ul class="space-y-3">
             <li v-for="item in quickLinks" :key="item.title">
@@ -47,8 +47,8 @@
         <!-- Our Services -->
         <div>
           <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
-            <i class="fa-solid fa-mug-hot"></i>
-            Layanan
+            <i class="fa-solid" :class="sectionTitles.services.icon"></i>
+            {{ sectionTitles.services.title }}
           </h3>
           <ul class="space-y-3">
             <li v-for="service in services" :key="service">
@@ -63,26 +63,17 @@
         <!-- Contact Info -->
         <div>
           <h3 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
-            <i class="fa-solid fa-address-book"></i>
-            Kontak
+            <i class="fa-solid" :class="sectionTitles.contact.icon"></i>
+            {{ sectionTitles.contact.title }}
           </h3>
           <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <i class="fa-solid fa-envelope text-accent mt-1"></i>
-              <a href="mailto:info@coffeeshop.id" class="text-secondary/80 hover:text-accent transition-colors">
-                info@coffeeshop.id
+            <li v-for="info in contactInfo" :key="info.title" class="flex items-start gap-3">
+              <i class="fa-solid text-accent mt-1" :class="info.icon"></i>
+              <a v-if="info.link" :href="info.link" class="text-secondary/80 hover:text-accent transition-colors">
+                {{ info.title }}
               </a>
-            </li>
-            <li class="flex items-start gap-3">
-              <i class="fa-solid fa-phone text-accent mt-1"></i>
-              <a href="tel:+6281234567890" class="text-secondary/80 hover:text-accent transition-colors">
-                +62 812-3456-7890
-              </a>
-            </li>
-            <li class="flex items-start gap-3">
-              <i class="fa-solid fa-map-marker-alt text-accent mt-1"></i>
-              <span class="text-secondary/80">
-                Jl. Raya No. 123<br />Jakarta Selatan, Indonesia
+              <span v-else class="text-secondary/80">
+                {{ info.title }}
               </span>
             </li>
           </ul>
@@ -90,7 +81,7 @@
       </div>
 
       <!-- Newsletter Section -->
-      <div class="border-t-2 border-light/10 pt-12 pb-8">
+      <!-- <div class="border-t-2 border-light/10 pt-12 pb-8">
         <div class="max-w-2xl mx-auto text-center">
           <h3 class="text-2xl font-bold text-secondary mb-4">
             <i class="fa-solid fa-bell mr-2"></i>
@@ -108,7 +99,7 @@
             </button>
           </form>
         </div>
-      </div>
+      </div> -->
 
       <!-- Bottom Bar -->
       <div class="border-t-2 border-light/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -131,46 +122,169 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, onMounted } from 'vue';
+import { ref, computed, inject, onMounted, watch } from 'vue';
 import axios from 'axios';
 import API_ENDPOINTS, { API_URL } from '@/config/api';
+
+const FOOTER_PAGE = 'Footer';
+const FOOTER_STORAGE_KEY = `customPageData:${FOOTER_PAGE}`;
 
 /* global defineProps */
 const props = defineProps({
   settings: { type: Object, default: () => ({}) },
   menuItems: { type: Array, default: () => [] },
+  pageData: { type: Object, default: () => ({}) },
 });
 
 const siteInfo = inject('siteInfo', {});
 const logo = ref('');
-const newsletterEmail = ref('');
+// const newsletterEmail = ref('');
+const footerDescription = ref('Menghadirkan dimsum mentai dengan bahan segar berkualitas dan resep autentik sejak 2018.');
 
 const currentYear = computed(() => new Date().getFullYear());
-const siteTitle = computed(() => props.settings?.site_title || siteInfo?.site_title || 'Coffee Shop');
+const siteTitle = computed(() => props.settings?.site_title || siteInfo?.site_title || 'Dimsum Mentai Sisi');
 
-const quickLinks = ref([
-  { title: 'Home', path: '#' },
+// Default values
+const defaultQuickLinks = [
+  { title: 'Homes', path: '#' },
   { title: 'About', path: '/#/#about' },
-  { title: 'Menu', path: '#' },
   { title: 'Outlet', path: '/#/listing' },
+  { title: 'FAQ', path: '/#/faq' },
   { title: 'Contact', path: '/#/contact' },
-]);
+];
 
-const services = ref([
-  'Dine In',
+const defaultServices = [
+  'Dine Ins',
   'Take Away',
   'Delivery Service',
   'Catering',
   'Private Events',
-]);
+];
 
-const socialLinks = ref([
+const defaultSocialLinks = [
   { icon: 'fa-facebook-f', link: '#' },
   { icon: 'fa-instagram', link: '#' },
   { icon: 'fa-twitter', link: '#' },
   { icon: 'fa-youtube', link: '#' },
   { icon: 'fa-whatsapp', link: '#' },
-]);
+];
+
+const defaultContactInfo = [
+  { title: 'info@dimsummentaisisi.id', link: 'mailto:info@dimsummentaisisi.id', icon: 'fa-envelope' },
+  { title: '+62 812-3456-7890', link: 'tel:+6281234567890', icon: 'fa-phone' },
+  { title: 'Jl. Raya No. 123, Jakarta Selatan, Indonesia', icon: 'fa-map-marker-alt' },
+];
+
+const quickLinks = ref([...defaultQuickLinks]);
+const services = ref([...defaultServices]);
+const socialLinks = ref([...defaultSocialLinks]);
+const contactInfo = ref([...defaultContactInfo]);
+
+// Section titles with icons
+const sectionTitles = ref({
+  quickLinks: { title: 'Quick Links', icon: 'fa-link' },
+  services: { title: 'Layanan', icon: 'fa-solid fa-concierge-bell' },
+  contact: { title: 'Kontak', icon: 'fa-address-book' },
+});
+
+// Helper functions
+const getCachedFooterData = () => {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(FOOTER_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    console.warn('Failed to read cached footer data', error);
+    return null;
+  }
+};
+
+const parse = (data) => {
+  if (!data) return null;
+  if (typeof data === 'string') {
+    try {
+      return JSON.parse(data);
+    } catch (err) {
+      return null;
+    }
+  }
+  return data;
+};
+
+const getItemByTag = (tag, allData) => {
+  const section = allData?.[tag];
+  if (!section) return [];
+  const parseItem = (item) => parse(item) || {};
+  return Array.isArray(section) ? section.map(parseItem) : [parseItem(section)];
+};
+
+const applyContentFromProps = () => {
+  const cached = getCachedFooterData();
+  const source =
+    (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) ||
+    cached ||
+    {};
+
+  const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
+
+  // Get footer main description
+  const mainObj = getItemByTag('footer_main16', source)[0] || {};
+  if (getField(mainObj, 'title', 'content')) {
+    footerDescription.value = getField(mainObj, 'title', 'content');
+  }
+
+  // Get section titles (Quick Links, Layanan, Kontak)
+  const titlesArray = getItemByTag('footer_title16', source) || [];
+  if (titlesArray.length > 0) {
+    titlesArray.forEach(item => {
+      const title = item.title || '';
+      const icon = item.icon || '';
+
+      // Map based on title content
+      if (title.toLowerCase().includes('quick') || title.toLowerCase().includes('link')) {
+        sectionTitles.value.quickLinks = { title, icon: icon || 'fa-link' };
+      } else if (title.toLowerCase().includes('layanan') || title.toLowerCase().includes('service')) {
+        sectionTitles.value.services = { title, icon: icon || 'fa-concierge-bell' };
+      } else if (title.toLowerCase().includes('kontak') || title.toLowerCase().includes('contact')) {
+        sectionTitles.value.contact = { title, icon: icon || 'fa-address-book' };
+      }
+    });
+  }
+
+  // Get social icons
+  const iconsArray = getItemByTag('footer_icon16', source) || [];
+  if (iconsArray.length > 0) {
+    socialLinks.value = iconsArray.map(item => ({
+      icon: item.icon || 'fa-circle',
+      link: item.link || item.Link || '#',
+    }));
+  }
+
+  // Get quick links
+  const linksArray = getItemByTag('footer_links16', source) || [];
+  if (linksArray.length > 0) {
+    quickLinks.value = linksArray.map(item => ({
+      title: item.title || item.name || '',
+      path: item.link || item.Link || '#',
+    }));
+  }
+
+  // Get services/layanan
+  const servicesArray = getItemByTag('footer_layanan16', source) || [];
+  if (servicesArray.length > 0) {
+    services.value = servicesArray.map(item => item.title || item.name || '').filter(Boolean);
+  }
+
+  // Get contact info
+  const kontakArray = getItemByTag('footer_kontak16', source) || [];
+  if (kontakArray.length > 0) {
+    contactInfo.value = kontakArray.map(item => ({
+      title: item.title || item.content || '',
+      link: item.link || item.Link || '',
+      icon: item.icon || 'fa-circle',
+    }));
+  }
+};
 
 const joinUrl = (base, path) => {
   if (!base || !path) return path || '';
@@ -191,12 +305,19 @@ const fetchLogo = async () => {
   }
 };
 
-const handleNewsletter = () => {
-  alert('Terima kasih sudah subscribe! Kami akan mengirimkan update terbaru ke email Anda.');
-  newsletterEmail.value = '';
-};
+// const handleNewsletter = () => {
+//   alert('Terima kasih sudah subscribe! Kami akan mengirimkan update terbaru ke email Anda.');
+//   newsletterEmail.value = '';
+// };
+
+watch(
+  () => props.pageData,
+  () => applyContentFromProps(),
+  { deep: true, immediate: true }
+);
 
 onMounted(() => {
   fetchLogo();
+  applyContentFromProps();
 });
 </script>

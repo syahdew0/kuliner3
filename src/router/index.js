@@ -6,7 +6,7 @@ const routes = [
   { path: '/listing', name: 'listing', component: () => import('@/views/ListingPage.vue') },
   { path: '/listing/:id', name: 'listing-detail', component: () => import('@/views/ListingDetailPage.vue') },
   { path: '/contact', name: 'contact', component: () => import('@/views/ContactPage.vue') },
-  { path: '/help', name: 'help', component: () => import('@/views/HelpPage.vue') },
+  { path: '/faq', name: 'faq', component: () => import('@/views/FAQPage.vue') },
 ];
 
 const router = createRouter({

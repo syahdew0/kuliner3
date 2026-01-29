@@ -72,26 +72,26 @@ const props = defineProps({
 
 const baseSection = {
   badge: 'Tentang Kami',
-  title: 'Passion untuk Kopi Berkualitas',
-  subtitle: 'Kami berkomitmen menghadirkan pengalaman kopi terbaik dengan biji pilihan dan barista berpengalaman.',
-  image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&h=600&fit=crop',
-  imageTitle: 'Our Story',
-  imageCaption: '10+',
+  title: 'Passion untuk Dimsum Mentai Berkualitas',
+  subtitle: 'Kami berkomitmen menghadirkan dimsum mentai terbaik dengan bahan segar berkualitas dan resep autentik.',
+  image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&h=600&fit=crop',
+  imageTitle: 'Kisah Kami',
+  imageCaption: '6+',
   attributes: [
     {
-      title: 'Biji Kopi Pilihan',
-      content: 'Hanya menggunakan biji kopi arabica dan robusta terbaik dari petani lokal.',
+      title: 'Bahan Segar Berkualitas',
+      content: 'Hanya menggunakan bahan segar pilihan terbaik dari supplier terpercaya.',
     },
     {
-      title: 'Barista Profesional',
-      content: 'Tim barista bersertifikat dengan pengalaman lebih dari 5 tahun.',
+      title: 'Resep Autentik',
+      content: 'Dimsum dengan resep autentik dan saus mentai spesial yang khas.',
     },
     {
-      title: 'Suasana Nyaman',
-      content: 'Ruang yang dirancang untuk relaksasi dan produktivitas Anda.',
+      title: 'Higienis & Halal',
+      content: 'Proses pembuatan yang higienis dengan sertifikasi halal terjamin.',
     },
     {
-      title: 'Harga Bersahabat',
+      title: 'Harga Terjangkau',
       content: 'Kualitas premium dengan harga yang terjangkau untuk semua kalangan.',
     },
   ],
@@ -141,9 +141,9 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('about_badge15', source)[0] || {};
-  const mainObj = getItemByTag('about_main15', source)[0] || {};
-  const attributesArray = getItemByTag('about_atribut15', source) || [];
+  const badgeObj = getItemByTag('about_badge16', source)[0] || {};
+  const mainObj = getItemByTag('about_main16', source)[0] || {};
+  const attributesArray = getItemByTag('about_atribut16', source) || [];
 
   const attributes = attributesArray.map((item) => ({
     title: item.title || item.name || '',

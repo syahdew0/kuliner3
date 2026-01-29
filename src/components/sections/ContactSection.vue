@@ -11,7 +11,7 @@
       <div class="section-container relative z-10">
         <span
           class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-accent/20 backdrop-blur-sm border border-accent/30 text-accent font-semibold text-sm uppercase tracking-wider mb-6">
-          <i class="fa-solid fa-coffee mr-2"></i>
+          <i class="fa-solid fa-ring mr-2"></i>
           {{ sectionState.badge }}
         </span>
         <h1 class="text-5xl md:text-6xl font-bold mb-6">
@@ -25,8 +25,8 @@
 
     <!-- Content -->
     <div class="section-container py-16">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <!-- Left: Contact Info -->
+      <div class="max-w-4xl mx-auto">
+        <!-- Contact Info -->
         <div class="space-y-6">
           <!-- Contact Cards -->
           <div class="bg-light rounded-3xl shadow-xl p-8 border-2 border-coffee-light/20">
@@ -76,76 +76,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Right: Contact Form -->
-        <div class="bg-light rounded-3xl shadow-xl p-8 border-2 border-coffee-light/20">
-          <h2 class="text-3xl font-bold text-dark mb-8 flex items-center gap-3">
-            <i class="fa-solid fa-paper-plane text-primary"></i>
-            Kirim Pesan
-          </h2>
-
-          <form @submit.prevent="handleSubmit" class="space-y-6">
-            <div>
-              <label class="block text-sm font-bold text-dark mb-2">
-                <i class="fa-solid fa-user mr-2 text-primary"></i>
-                Nama Lengkap
-              </label>
-              <input v-model="form.name" type="text" required
-                class="w-full px-5 py-4 rounded-xl border-2 border-coffee-light focus:border-accent focus:ring-4 focus:ring-accent/20 outline-none transition-all bg-light"
-                placeholder="Masukkan nama Anda" />
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold text-dark mb-2">
-                <i class="fa-solid fa-envelope mr-2 text-primary"></i>
-                Email
-              </label>
-              <input v-model="form.email" type="email" required
-                class="w-full px-5 py-4 rounded-xl border-2 border-coffee-light focus:border-accent focus:ring-4 focus:ring-accent/20 outline-none transition-all bg-light"
-                placeholder="nama@email.com" />
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold text-dark mb-2">
-                <i class="fa-solid fa-phone mr-2 text-primary"></i>
-                No. Telepon
-              </label>
-              <input v-model="form.phone" type="tel"
-                class="w-full px-5 py-4 rounded-xl border-2 border-coffee-light focus:border-accent focus:ring-4 focus:ring-accent/20 outline-none transition-all bg-light"
-                placeholder="08123456789" />
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold text-dark mb-2">
-                <i class="fa-solid fa-tag mr-2 text-primary"></i>
-                Subjek
-              </label>
-              <select v-model="form.subject" required
-                class="w-full px-5 py-4 rounded-xl border-2 border-coffee-light focus:border-accent focus:ring-4 focus:ring-accent/20 outline-none transition-all bg-light appearance-none cursor-pointer">
-                <option value="">Pilih Subjek</option>
-                <option v-for="subject in sectionState.subjects" :key="subject" :value="subject">
-                  {{ subject }}
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold text-dark mb-2">
-                <i class="fa-solid fa-message mr-2 text-primary"></i>
-                Pesan
-              </label>
-              <textarea v-model="form.message" required rows="5"
-                class="w-full px-5 py-4 rounded-xl border-2 border-coffee-light focus:border-accent focus:ring-4 focus:ring-accent/20 outline-none transition-all bg-light resize-none"
-                placeholder="Tuliskan pesan Anda di sini..."></textarea>
-            </div>
-
-            <button type="submit"
-              class="w-full px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-accent text-light font-bold text-lg shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/50 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3">
-              <i class="fa-solid fa-paper-plane"></i>
-              Kirim Pesan
-            </button>
-          </form>
-        </div>
       </div>
     </div>
   </div>
@@ -165,24 +95,18 @@ const props = defineProps({
   },
 });
 
-const form = ref({
-  name: '',
-  email: '',
-  phone: '',
-  subject: '',
-  message: '',
-});
+
 
 const baseSection = {
   badge: 'Hubungi Kami',
-  title: 'Mari Berbincang Seputar Kopi',
-  subtitle: 'Kami siap membantu Anda. Hubungi kami untuk pertanyaan, reservasi, atau kerjasama.',
+  title: 'Mari Berbincang Seputar Dimsum Mentai',
+  subtitle: 'Kami siap melayani Anda. Hubungi kami untuk pertanyaan, reservasi, atau kerjasama bisnis dimsum mentai.',
   mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.25351692876!2d106.68942834335937!3d-6.229386800000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta!5e0!3m2!1sen!2sid!4v1234567890123!5m2!1sen!2sid',
   info: [
     {
       title: 'Email',
-      content: 'info@coffeeshop.id',
-      link: 'mailto:info@coffeeshop.id',
+      content: 'info@dimsummentaisisi.id',
+      link: 'mailto:info@dimsummentaisisi.id',
       icon: 'fa-envelope',
     },
     {
@@ -193,12 +117,12 @@ const baseSection = {
     },
     {
       title: 'Alamat',
-      content: 'Jl. Raya No. 123, Jakarta Selatan, Indonesia',
+      content: '  ',
       link: '#',
       icon: 'fa-map-marker-alt',
     },
   ],
-  subjects: ['Pertanyaan Umum', 'Reservasi', 'Kerja Sama', 'Karier', 'Lainnya'],
+
   socials: [
     { icon: 'fa-facebook-f', link: '#' },
     { icon: 'fa-instagram', link: '#' },
@@ -259,11 +183,11 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('contact_home_badge15', source)[0] || {};
-  const mainObj = getItemByTag('contact_home_main15', source)[0] || {};
-  const infoArray = getItemByTag('contact_home_info15', source) || [];
-  const optionArray = getItemByTag('contact_home_optionCafe15', source) || [];
-  const mapObj = getItemByTag('contact_home_map15', source)[0] || {};
+  const badgeObj = getItemByTag('contact_home_badge16', source)[0] || {};
+  const mainObj = getItemByTag('contact_home_main16', source)[0] || {};
+  const infoArray = getItemByTag('contact_home_info16', source) || [];
+
+  const mapObj = getItemByTag('contact_home_map16', source)[0] || {};
 
   const info = infoArray.map((item) => {
     const title = item.title || item.label || item.name || 'Info';
@@ -277,9 +201,7 @@ const applyContentFromProps = () => {
     };
   });
 
-  const subjects = optionArray
-    .map((item) => item.title || item.name || '')
-    .filter(Boolean);
+
 
   sectionState.value = {
     badge: getField(badgeObj, 'title', 'content') || baseSection.badge,
@@ -287,21 +209,12 @@ const applyContentFromProps = () => {
     subtitle: getField(mainObj, 'content', 'subtitle') || baseSection.subtitle,
     mapUrl: getField(mapObj, 'link', 'Link') || baseSection.mapUrl,
     info: info.length ? info : baseSection.info,
-    subjects: subjects.length ? subjects.filter(Boolean) : baseSection.subjects,
+
     socials: baseSection.socials,
   };
 };
 
-const handleSubmit = () => {
-  alert('Terima kasih! Pesan Anda telah dikirim. Tim kami akan segera menghubungi Anda.');
-  form.value = {
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
-  };
-};
+
 
 watch(
   () => props.pageData,

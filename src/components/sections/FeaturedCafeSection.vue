@@ -42,12 +42,12 @@
         </a> -->
       </div>
 
-      <!-- Decorative Coffee Beans Pattern -->
+      <!-- Decorative Food Pattern -->
       <div class="absolute -bottom-4 -left-4 text-light/5 text-9xl">
-        <i class="fa-solid fa-mug-hot"></i>
+        <i class="fa-solid fa-bowl-food"></i>
       </div>
       <div class="absolute -top-8 -right-8 text-light/5 text-9xl transform rotate-45">
-        <i class="fa-solid fa-mug-hot"></i>
+        <i class="fa-solid fa-utensils"></i>
       </div>
     </div>
   </section>
@@ -68,11 +68,11 @@ const props = defineProps({
 });
 
 const baseSection = {
-  badge: 'Signature Menu',
-  title: 'Racikan terbaik dari barista kami',
-  subtitle: 'Kombinasi house blend, susu pilihan, dan teknik seduh presisi.',
-  button: { text: 'Explore Menu', link: '/#/listing' },
-  tags: ['Seasonal', 'Best Seller', 'Limited Brew'],
+  badge: 'Menu Unggulan',
+  title: 'Kreasi Terbaik dari Chef Kami',
+  subtitle: 'Dimsum pilihan dengan topping mentai premium, diracik oleh chef berpengalaman dengan bahan berkualitas tinggi.',
+  button: { text: 'Lihat Menu', link: '/#/listing' },
+  tags: ['Best Seller', 'Pedas Nikmat', 'Topping Premium'],
 };
 
 const sectionState = ref({ ...baseSection });
@@ -113,9 +113,9 @@ const applyContentFromProps = () => {
     (props.pageData && Object.keys(props.pageData || {}).length && props.pageData) || cached || {};
   const getField = (obj, key1, key2) => (obj ? obj[key1] || obj[key2] || '' : '');
 
-  const badgeObj = getItemByTag('recommend_badge15', source)[0] || {};
-  const mainObj = getItemByTag('recommend_main15', source)[0] || {};
-  const itemsArray = getItemByTag('recommend_item15', source) || [];
+  const badgeObj = getItemByTag('recommend_badge16', source)[0] || {};
+  const mainObj = getItemByTag('recommend_main16', source)[0] || {};
+  const itemsArray = getItemByTag('recommend_item16', source) || [];
 
   const tags = itemsArray.map((item) => item.title || item.name || '').filter(Boolean);
 

@@ -1,5 +1,5 @@
 ﻿const { defineConfig } = require('@vue/cli-service');
 module.exports = defineConfig({
-  publicPath: '/coffeeshop4/',
+  publicPath: '/kuliner3/',
   transpileDependencies: true,
 });
